@@ -9,7 +9,7 @@ const userSub =
     Senha: '112233'
 }
 let userGuest = [];
-let adminON = false, subON = false, guestON = false;
+let adminON, subON, guestON;
 
 LoadUser();
 
