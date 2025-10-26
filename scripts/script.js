@@ -1,7 +1,7 @@
 const listImp = document.getElementById('listimp');
 const classificacao = document.getElementById('sort');
 
-let impressoras = []
+const printer = []
 
 //Clear()
 LoadData()
@@ -11,7 +11,7 @@ LoadData()
 //Adiciona o objeto em uma Array
 function pushList(impObj)
 {
-    impressoras.push(impObj)
+    printer.push(impObj)
 
     SaveData(impObj)
 }
@@ -21,16 +21,17 @@ function showList()
 {
     listImp.innerHTML = ''
 
-    impressoras.sort((a,b) => a.Paginas.localeCompare(b.Paginas))
+    printer.sort((a,b) => a.pages.localeCompare(b.pages))
 
-    for (let i = 0; i < impressoras.length; i++)
+    for (let i = 0; i < printer.length; i++)
     {
         let createList = document.createElement("option")
         createList.text = `
-        Imp da Marca: ${impressoras[i].Modelo} --
-        Localização: ${impressoras[i].Local} -- 
-        IP: ${impressoras[i].Ip} -- 
-        Total de: ${impressoras[i].Paginas} páginas
+        Imp da Marca: ${printer[i].brand} --
+        Imp da Marca: ${printer[i].model} --
+        Localização: ${printer[i].local} -- 
+        IP: ${printer[i].ip} -- 
+        Total de: ${printer[i].pages} páginas
         `
         listImp.appendChild(createList)
     }    
@@ -102,17 +103,18 @@ function GoDelImp()
 //Salvamento e Carregamento de dados
 function SaveData()
 {
-    localStorage.setItem('impObj', JSON.stringify(impressoras))
+    //localStorage.setItem('impObj', JSON.stringify(impressoras))
+    localStorage.setItem('printers', JSON.stringify(printer))
 }
 
 function LoadData()
 {
-    if(localStorage.getItem('impObj') == null){return}
+    if(localStorage.getItem('printers') == null){return}
     else
     {
-        const impObj = localStorage.getItem('impObj');
+        const printersSaved = localStorage.getItem('printers');
 
-        impressoras = JSON.parse(impObj);
+        printer = JSON.parse(printersSaved);
     }
 
 }

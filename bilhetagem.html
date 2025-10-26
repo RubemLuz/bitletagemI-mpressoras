@@ -22,28 +22,25 @@
         <br>
 
         <div>
-            <label for="model">Modelo: </label>
-            <input id="model" type="text" value="" placeholder="Digite o modelo">
-            
-            <label for="local">Local físico: </label>
-            <input id="local" type="text" value="" placeholder="Digite o local físico">
-            
-            <label for="ip">IP: </label>
-            <input id="ip" type="text" value="" placeholder="Digite o endereço de IP">
-            
-            <label for="page">Paginas: </label>
-            <input id="page" type="number" value="" placeholder="Digite qnt paginas">
-            <br>
-
-            <button id="setImp" onclick="CreateObj(
-            document.getElementById('model').value, 
-            document.getElementById('local').value,
-            document.getElementById('ip').value,
-            document.getElementById('page').value
-            )">Enviar</button>
-
-            <button id="showImp" onclick="showList()">Mostrar</button>
-
+            <form class="formPrinter">
+                <label for="brand">Marca: </label>
+                <input id="getbrand" name="brand" type="text" placeholder="Digite a Marca" required>
+    
+                <label for="model">Modelo: </label>
+                <input id="getmodel" name="model" type="text" placeholder="Digite o Modelo" required>
+    
+                <label for="local">Local: </label>
+                <input id="getlocal" name="local" type="text" placeholder="Digite o Local" required>
+    
+                <label for="ip">Ip: </label>
+                <input id="getip" name="ip" type="text" placeholder="Digite o Ip" required>
+                
+                <label for="pages">Paginas: </label>
+                <input id="getpages" name="pages" type="text" placeholder="Digite o Paginas" required>        
+                
+                <button type="submit">Adicionar</button>
+            </form>
+            <p></p>
         </div>
     </header>
 
